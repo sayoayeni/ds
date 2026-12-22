@@ -1,1 +1,5 @@
-test_vec.dSYM
+*.dSYM
+*.a
+*.o
+/test_*
+.DS_Store
