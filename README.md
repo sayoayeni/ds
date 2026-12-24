@@ -11,3 +11,4 @@ Included methods so far:
 Implemented Methods so far:
 
 1. Dynamically allocated array - vector
+2. Linked List
