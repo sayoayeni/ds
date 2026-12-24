@@ -2,6 +2,4 @@
 *.o
 *.dSYM
 
-/test_*
-
 .DS_Store
