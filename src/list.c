@@ -97,11 +97,59 @@ int list_append(List *l, const void *elem){
         return -1;
     }
 
-    
+    // create the node to add to the linked list.
+    Node *new_node = node_create(elem, l->elem_size);
+
+    // if the there is nothing in the list, point head and tail to the
+    // new node
+    if (l->length == 0) {
+        l->head = l->tail = new_node;
+        l->length++;
+        return 0;
+    }
+
+    // if there is already something inside, set the previous tail's 
+    // next node to the new node, and make the new node the new tail
+    l->tail->next = new_node;
+    l->tail = new_node;
+
+    // increment the length of the list
+    l->length++;
+
+    return 0;
 }
 
 int list_prepend(List *l, const void *elem){
+    // cehck if there is an element to prepend
+    if (elem == NULL) {
+        return -1;
+    }
 
+    // check if there is a list
+    if (l == NULL) {
+        return -1;
+    }
+
+    // create a new node to prepend
+    Node *new_node = node_create(elem, l->elem_size);
+
+    // if the there is nothing in the list, point head and tail to the
+    // new node
+    if (l->length == 0) {
+        l->head = l->tail = new_node;
+        l->length++; // increment the length of the list
+        return 0;
+    }
+
+    // if there is already something inside the list, set the
+    // new node's next to the head of the list, and then make
+    // the new node the head of the list
+    new_node->next = l->head;
+    l->head = new_node;
+
+    // increment the length of the list
+    l->length++;
+    return 0;
 }
 
 void *list_get(const List *l, size_t i){
