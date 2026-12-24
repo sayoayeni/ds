@@ -167,5 +167,6 @@ void *vec_get(const Vec *v, size_t i) {
         return NULL;
     }
 
+    // base + i * sizeof(elem) - CS112!!!
     return v->data + (i * v->elem_size);
 }

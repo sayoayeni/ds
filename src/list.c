@@ -153,7 +153,25 @@ int list_prepend(List *l, const void *elem){
 }
 
 void *list_get(const List *l, size_t i){
+    // check if there is no list
+    if (l == NULL) {
+        return NULL;
+    }
+    
+    // check if the index surpasses the available indices
+    if (i >= l->length) {
+        return NULL;
+    }
 
+    // create a node curr that is the head of the list
+    Node *curr = l->head; // count
+    size_t count = 0;
+
+    while (count < i) {
+        curr = curr->next; // move curr i times
+        count++; // increment the count
+    }
+    return curr->data; // return the data in that node
 }
 
 size_t list_len(const List *l) {

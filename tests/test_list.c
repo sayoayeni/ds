@@ -60,7 +60,7 @@ static void test_list_len_is_zero(void) {
     list_destroy(l); // destroy the list
 }
 
-static void test_append_with_prepend(void) {
+static void test_list_append_with_list_prepend(void) {
     List *l = list_create(sizeof(int)); // create the list
     assert(l != NULL); // ensure that the list is there
 
@@ -70,12 +70,39 @@ static void test_append_with_prepend(void) {
 
     for (int i = 1; i < 100; i++) {
         int n = -i;
-        assert(list_append(l, &i) == 0);
-        assert(list_prepend(l, &n) == 0);
+        assert(list_append(l, &i) == 0); // append 1 to 99
+        assert(list_prepend(l, &n) == 0); // prepend -1 to -99
     }
 
-    assert(list_len(l) == 199);
-    list_destroy(l);
+    assert(list_len(l) == 199); // ensure the list length is 199
+    list_destroy(l); // destroy the list
+}
+
+static void test_list_get(void) {
+    List *l = list_create(sizeof(int)); // create the list
+    assert(l != NULL); // ensure the list is there
+
+    assert(list_get(l, 0) == NULL); // there's nothing in the list
+    int x = 0;
+    list_append(l, &x); // append 0
+    assert(list_len(l) == 1); // ensure the list length is 1
+    int *a = list_get(l, 0); // get a pointer to the value
+    assert(a != NULL); // ensure that the pointer isn't null
+    assert(*a == 0); // ensure that the values are equal
+
+    for (int i = 1; i < 100; i++) {
+        int n = -i;
+        assert(list_append(l, &i) == 0); // append 1 to 99
+        assert(list_prepend(l, &n) == 0); // prepend -1 to -99
+    }
+
+    for (int i = 0; i < 199; i++) {
+        int *p = list_get(l, i); // get a pointer to each value for i
+
+        assert(p != NULL); // ensure that it's not null
+        assert(*p == i - 99); // ensure that the values are equal
+    }
+    list_destroy(l); // destroy the list
 }
 
 
@@ -86,7 +113,8 @@ int main(void) {
     test_list_append();
     tes_list_prepend();
     test_list_len_is_zero();
-    test_append_with_prepend();
+    test_list_append_with_list_prepend();
+    test_list_get();
 
     printf("All tests passed!");
     return 0;
